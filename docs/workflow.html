@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>paper-detox 工作流：量 → 分层改 → 复测 → 终检</title>
+<style>
+  :root{
+    --ink:#1f2328; --mute:#636c76; --line:#d8dee4; --soft:#f6f8fa;
+    --accent:#0969da; --accent-soft:#ddf4ff; --warn:#9a6700; --warn-soft:#fff8c5;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:26px 30px 30px; width:1400px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    color:var(--ink); background:#fff;
+  }
+  h1{font-size:19px; margin:0 0 2px; letter-spacing:.2px;}
+  .sub{font-size:12.5px; color:var(--mute); margin:0 0 18px;}
+  .row{display:flex; align-items:stretch; gap:0;}
+  .step{flex:1 1 0; min-width:0; border:1px solid var(--line); border-radius:8px; background:#fff; padding:10px 11px 11px;}
+  .step.hl{border-color:var(--accent); background:var(--accent-soft);}
+  .step .no{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--accent); letter-spacing:.6px;}
+  .step .t{font-size:14px; font-weight:600; margin:5px 0 3px;}
+  .step .d{font-size:11.5px; color:var(--mute); line-height:1.5;}
+  .step .f{font:10.5px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--ink); margin-top:6px; white-space:nowrap;}
+  .arw{flex:0 0 18px; display:flex; align-items:center; justify-content:center; color:#afb8c1; font-size:15px;}
+  .lane{display:flex; gap:10px; align-items:center; margin-top:6px; font-size:11.5px; color:var(--mute);}
+  .lane b{color:var(--ink); font-weight:600;}
+  .loop{margin:14px 0 0; border:1px dashed #d0d7de; border-radius:8px; background:var(--soft);
+        padding:9px 14px; font-size:12px; color:var(--mute); display:flex; gap:12px; align-items:baseline;}
+  .tag{display:inline-block; font:600 11px/1 ui-monospace,monospace; color:var(--warn);
+       background:var(--warn-soft); border:1px solid #eed888; border-radius:4px; padding:3px 6px;}
+  .band{margin-top:16px; padding-top:14px; border-top:1px solid var(--line);}
+  .band .h{font-size:12.5px; color:var(--mute); margin-bottom:9px;}
+  .band .h b{color:var(--ink);}
+  .rv{display:flex; gap:10px;}
+  .rv .b{flex:1 1 0; border:1px dashed var(--line); border-radius:8px; padding:8px 11px; font-size:12px;}
+  .rv .b em{display:block; font-style:normal; font-size:11px; color:var(--mute); margin-top:3px; line-height:1.45;}
+  footer{margin-top:14px; font-size:11px; color:#8b949e;}
+</style>
+</head>
+<body>
+
+<h1>paper-detox 的四步闭环</h1>
+<p class="sub">先量再改：任何一步都不凭感觉；改完必须用同一把尺复测，「通过」指回到阈值以内，不是读着顺了。</p>
+
+<div class="row">
+  <div class="step">
+    <div class="no">INPUT</div>
+    <div class="t">原稿</div>
+    <div class="d">.tex / .md / .txt，单章或全文皆可</div>
+    <div class="f">drafts/</div>
+  </div>
+  <div class="arw">→</div>
+
+  <div class="step hl">
+    <div class="no">01 量</div>
+    <div class="t">体检打分</div>
+    <div class="d">段落厚度、句长起伏、<br>四类密度、四分量</div>
+    <div class="f">scripts/audit.py</div>
+  </div>
+  <div class="arw">→</div>
+
+  <div class="step hl">
+    <div class="no">02 判</div>
+    <div class="t">分层判读</div>
+    <div class="d">先定病灶层级<br>素材 / 密度 / 结构 / 节奏</div>
+    <div class="f">rules.md</div>
+  </div>
+  <div class="arw">→</div>
+
+  <div class="step hl">
+    <div class="no">03 改</div>
+    <div class="t">按层改，不动事实</div>
+    <div class="d">删防御性解释、去冗余、<br>拆长段、调承接</div>
+    <div class="f">defensive.md<br>deletable.md</div>
+  </div>
+  <div class="arw">→</div>
+
+  <div class="step hl">
+    <div class="no">04 测</div>
+    <div class="t">同尺复测</div>
+    <div class="d">与改前逐项对比，<br>只看是否回到阈值以内</div>
+    <div class="f">scripts/audit.py</div>
+  </div>
+  <div class="arw">→</div>
+
+  <div class="step">
+    <div class="no">05 终检</div>
+    <div class="t">终检与泄露自检</div>
+    <div class="d">机检五项、对读七查；<br>外发前查 n-gram 重合</div>
+    <div class="f">final-audit.md<br>leak_scan.py</div>
+  </div>
+  <div class="arw">→</div>
+
+  <div class="step">
+    <div class="no">OUTPUT</div>
+    <div class="t">定稿</div>
+    <div class="d">体裁达标、可外发</div>
+    <div class="f">final/</div>
+  </div>
+</div>
+
+<div class="loop">
+  <span class="tag">未达标</span>
+  <span>复测显示仍有超限项 → 回到 <b>02 判读</b> 重新定位层级，只改命中的那几段，不整篇重写；改三轮仍不动，说明问题在结构而非句子。</span>
+</div>
+
+<div class="band">
+  <div class="h"><b>thesis-reviewer</b> 从另一侧给同一份稿子：不判分数，判「导师／盲审会怎么问」。</div>
+  <div class="rv">
+    <div class="b">宏观评审<em>选题、理论、方法、工作量、结论一致性</em></div>
+    <div class="b">语义精审<em>重复、冗余、术语冲突、跨章断裂</em></div>
+    <div class="b">AI 痕迹检查<em>humanizer-zh 模式，与精审一并输出</em></div>
+  </div>
+</div>
+
+<footer>判据全部来自实测基线，不来自个人偏好；阈值可按学科重测（见 references/corpus-benchmark.md）。</footer>
+
+</body>
+</html>

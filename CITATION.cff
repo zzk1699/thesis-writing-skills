@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use these skills in academic work, please cite this repository."
+title: "thesis-writing-skills: 中文学位论文／期刊长文的体裁体检与评审技能"
+abstract: >-
+  面向中文学位论文与期刊长文的两个 agent skill。paper-detox 先量化体裁指标，
+  再按功能（防御性解释、冗余、节奏、AI 味）逐段压缩，改后复测；
+  thesis-reviewer 以导师与盲审视角做系统性评审与语义精审，含跨章重复检查清单。
+authors:
+  - family-names: "zzk"
+    alias: "zzk1699"
+    website: "https://github.com/zzk1699"
+version: 1.0.0
+date-released: "2026-12-03"
+license: MIT
+repository-code: "https://github.com/zzk1699/thesis-writing-skills"
+keywords:
+  - academic writing
+  - thesis
+  - chinese
+  - latex
+  - agent skills
+  - de-AI writing
